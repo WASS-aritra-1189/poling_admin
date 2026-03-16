@@ -77,19 +77,19 @@ const Login = () => {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.16),transparent_28%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.16),transparent_24%)]" />
       <Card className="panel-surface relative w-full max-w-5xl overflow-hidden border-0 bg-card/90">
         <CardContent className="grid p-0 md:grid-cols-[1.1fr_0.9fr]">
-          <div className="relative hidden overflow-hidden border-r border-border/70 bg-sidebar-background px-8 py-10 text-sidebar-foreground md:block">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--sidebar-primary)/0.18),transparent_32%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.14),transparent_28%)]" />
+          <div className="relative hidden overflow-hidden border-r border-border/70 bg-primary/10 px-8 py-10 text-foreground dark:bg-sidebar-background dark:text-sidebar-foreground md:block">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.18),transparent_32%),radial-gradient(circle_at_bottom_right,hsl(var(--accent)/0.14),transparent_28%)]" />
             <div className="relative flex h-full flex-col justify-between gap-12">
               <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 rounded-full border border-sidebar-border bg-sidebar-accent/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-sidebar-foreground/80">
+                <div className="inline-flex items-center gap-2 rounded-full border border-border bg-primary/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.24em] text-foreground dark:border-sidebar-border dark:bg-sidebar-accent/70 dark:text-sidebar-foreground">
                   <Sparkles className="h-3.5 w-3.5" />
                   Secure Election Desk
                 </div>
                 <div className="space-y-4">
-                  <h1 className="max-w-md text-4xl font-semibold leading-tight text-sidebar-foreground">
+                  <h1 className="max-w-md text-4xl font-bold leading-tight text-foreground dark:text-sidebar-foreground">
                     AC-10 command center for booth, voter, and outreach operations.
                   </h1>
-                  <p className="max-w-lg text-sm leading-6 text-sidebar-foreground/70">
+                  <p className="max-w-lg text-sm leading-6 text-foreground/70 dark:text-sidebar-foreground/90">
                     Track coverage, review booth intelligence, manage voter slips, and monitor polling progress from one refined admin workspace.
                   </p>
                 </div>
@@ -100,9 +100,9 @@ const Login = () => {
                   { label: "Coverage Live", value: "48 Booths" },
                   { label: "Secure Access", value: "Captcha + Password" },
                 ].map((item) => (
-                  <div key={item.label} className="rounded-3xl border border-sidebar-border bg-sidebar-accent/60 p-4 backdrop-blur-sm">
-                    <p className="text-xs uppercase tracking-[0.22em] text-sidebar-foreground/55">{item.label}</p>
-                    <p className="mt-2 text-lg font-semibold text-sidebar-foreground">{item.value}</p>
+                  <div key={item.label} className="rounded-3xl border border-border bg-primary/10 p-4 backdrop-blur-sm dark:border-sidebar-border dark:bg-sidebar-accent/60">
+                    <p className="text-xs uppercase tracking-[0.22em] text-foreground/60 dark:text-sidebar-foreground/80">{item.label}</p>
+                    <p className="mt-2 text-lg font-bold text-foreground dark:text-sidebar-foreground">{item.value}</p>
                   </div>
                 ))}
               </div>
