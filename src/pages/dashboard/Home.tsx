@@ -41,8 +41,8 @@ const Home = () => (
               ["46 voter slips generated for Booth 05", "37m ago"],
               ["Coverage report exported by admin", "1h ago"],
             ].map(([item, time]) => (
-              <div key={item} className="panel-muted flex items-center gap-3 p-4">
-                <div className="h-2.5 w-2.5 rounded-full bg-success" />
+              <div key={item} className="panel-muted flex items-center gap-3 p-3">
+                <div className="h-2 w-2 rounded-full bg-success" />
                 <span className="text-sm font-medium text-foreground">{item}</span>
                 <span className="ml-auto text-xs text-muted-foreground">{time}</span>
               </div>
@@ -64,7 +64,7 @@ const Home = () => (
           ].map(([action, icon]) => (
             <button
               key={String(action)}
-              className="panel-muted flex w-full items-center justify-between p-4 text-left text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+              className="panel-muted flex w-full items-center justify-between p-3 text-left text-sm font-semibold text-foreground transition-colors hover:bg-muted"
             >
               <span>{action}</span>
               <span className="text-primary">{icon}</span>

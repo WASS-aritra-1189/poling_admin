@@ -1,56 +1,22 @@
-import { useState, useEffect, createContext, useContext } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import type { RootState, AppDispatch } from "@/store/store";
+import { loginThunk, logout } from "@/store/authSlice";
 
-const DUMMY_EMAIL = "admin@ac10.gov.in";
-const DUMMY_PASSWORD = "Admin@1234";
-const STORAGE_KEY = "auth_user";
+export const useAuth = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { user, accessToken, loading, error } = useSelector((s: RootState) => s.auth);
 
-interface AuthUser {
-  email: string;
-}
-
-interface AuthContextType {
-  user: AuthUser | null;
-  loading: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signOut: () => Promise<void>;
-}
-
-const AuthContext = createContext<AuthContextType | null>(null);
-
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<AuthUser | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored) setUser(JSON.parse(stored));
-    setLoading(false);
-  }, []);
-
-  const signIn = async (email: string, password: string) => {
-    if (email === DUMMY_EMAIL && password === DUMMY_PASSWORD) {
-      const u = { email };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(u));
-      setUser(u);
-      return { error: null };
+  const signIn = async (loginId: string, password: string) => {
+    const result = await dispatch(loginThunk({ loginId, password, role: "ROOT" }));
+    if (loginThunk.rejected.match(result)) {
+      return { error: result.payload as string };
     }
-    return { error: "Invalid email or password." };
+    return { error: null };
   };
 
   const signOut = async () => {
-    localStorage.removeItem(STORAGE_KEY);
-    setUser(null);
+    dispatch(logout());
   };
 
-  return (
-    <AuthContext.Provider value={{ user, loading, signIn, signOut }}>
-      {children}
-    </AuthContext.Provider>
-  );
-};
-
-export const useAuth = () => {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
+  return { user, accessToken, loading, error, signIn, signOut };
 };

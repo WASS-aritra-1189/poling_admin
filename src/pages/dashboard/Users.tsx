@@ -86,7 +86,7 @@ const UsersPage = () => {
                   <TableCell>{u.booth}</TableCell>
                   <TableCell className="text-sm text-muted-foreground">{u.lastLogin}</TableCell>
                   <TableCell>
-                    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${u.status === "Active" ? "bg-green-500/10 text-green-600 dark:text-green-400" : "bg-muted text-muted-foreground"}`}>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${u.status === "Active" ? "bg-green-500/10 text-green-700 dark:text-green-400" : "bg-muted text-muted-foreground"}`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${u.status === "Active" ? "bg-green-500" : "bg-muted-foreground"}`} />
                       {u.status}
                     </span>

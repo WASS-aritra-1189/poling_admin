@@ -57,7 +57,7 @@ const navItems: NavItem[] = [
     group: "Operations",
     children: [
       { label: "Overview", path: "/dashboard/usage-statistics" },
-      { label: "Users", path: "/dashboard/usage-statistics/users" },
+      { label: "Polling Agents", path: "/dashboard/polling-agents" },
     ],
   },
   { label: "Voter Information", path: "/dashboard/voter-information", icon: <Users className="h-4 w-4" />, group: "Voters" },
@@ -104,8 +104,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
     cn(
       "relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
       isActive
-        ? "bg-blue-500/20 text-blue-300"
-        : "text-slate-500 dark:text-slate-400 hover:bg-white/5 hover:text-slate-300 dark:hover:text-slate-200"
+        ? "bg-sidebar-primary/20 text-sidebar-primary"
+        : "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
     );
 
   const SidebarContent = () => (
@@ -117,8 +117,8 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
             <Vote className="h-4.5 w-4.5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-slate-200 leading-tight">Voting Pool</p>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 tracking-wide">AC-10 Admin Console</p>
+            <p className="text-sm font-bold text-sidebar-foreground leading-tight">Voting Pool</p>
+            <p className="text-[11px] text-sidebar-foreground/50 tracking-wide">AC-10 Admin Console</p>
           </div>
         </div>
         <button
@@ -137,7 +137,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
             if (!items.length) return null;
             return (
               <div key={group}>
-                <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-500 dark:text-slate-400">
+                <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-sidebar-foreground/50">
                   {group}
                 </p>
                 <div className="space-y-0.5">
@@ -149,17 +149,17 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                           className={cn(
                             "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-150",
                             isGroupChildActive(item)
-                              ? "text-blue-300"
-                              : "text-slate-500 dark:text-slate-400 hover:bg-white/5 hover:text-slate-300 dark:hover:text-slate-200"
+                              ? "text-sidebar-primary"
+                              : "text-sidebar-foreground/60 hover:bg-sidebar-accent hover:text-sidebar-foreground"
                           )}
                         >
-                          <span className={cn(isGroupChildActive(item) ? "text-blue-300" : "text-slate-500 dark:text-slate-400")}>
+                          <span className={cn(isGroupChildActive(item) ? "text-sidebar-primary" : "text-sidebar-foreground/60")}>
                             {item.icon}
                           </span>
                           <span className="flex-1 text-left">{item.label}</span>
                           <ChevronDown
                             className={cn(
-                              "h-3.5 w-3.5 text-slate-500 dark:text-slate-400 transition-transform duration-200",
+                              "h-3.5 w-3.5 text-sidebar-foreground/50 transition-transform duration-200",
                               expandedItems.includes(item.label) && "rotate-180"
                             )}
                           />
@@ -176,7 +176,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                                 {({ isActive }) => (
                                   <>
                                     {isActive && (
-                                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-blue-400" />
+                                      <span className="absolute left-0 top-1/2 h-4 w-0.5 -translate-y-1/2 rounded-full bg-sidebar-primary" />
                                     )}
                                     <span className="text-[13px]">{child.label}</span>
                                   </>
@@ -197,9 +197,9 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                         {({ isActive }) => (
                           <>
                             {isActive && (
-                              <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-blue-400" />
+                              <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-full bg-sidebar-primary" />
                             )}
-                            <span className={cn("transition-colors", isActive ? "text-blue-300" : "text-slate-500 dark:text-slate-400")}>
+                            <span className={cn("transition-colors", isActive ? "text-sidebar-primary" : "text-sidebar-foreground/60")}>
                               {item.icon}
                             </span>
                             <span>{item.label}</span>
@@ -218,17 +218,17 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       {/* User footer */}
       <div className="border-t border-sidebar-border/60 p-3 space-y-1">
         <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/20 text-xs font-bold text-blue-300">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary/20 text-xs font-bold text-sidebar-primary">
             {user?.email?.charAt(0).toUpperCase() ?? "A"}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[13px] font-semibold text-slate-200 leading-tight">{user?.email}</p>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400 mt-0.5">Administrator</p>
+            <p className="truncate text-[13px] font-semibold text-sidebar-foreground leading-tight">{user?.email}</p>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-sidebar-foreground/50 mt-0.5">Administrator</p>
           </div>
         </div>
         <button
           onClick={handleSignOut}
-          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-500 dark:text-slate-400 transition-colors hover:bg-red-500/10 hover:text-red-400"
+          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-sidebar-foreground/60 transition-colors hover:bg-red-500/10 hover:text-red-500"
         >
           <LogOut className="h-4 w-4" />
           Sign Out
@@ -250,7 +250,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 w-64 border-r border-sidebar-border/60 bg-sidebar-background transition-transform duration-300 md:sticky md:top-0 md:h-screen md:translate-x-0",
+          "fixed inset-y-0 left-0 z-50 w-64 border-r border-sidebar-border/60 bg-sidebar transition-transform duration-300 md:sticky md:top-0 md:h-screen md:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

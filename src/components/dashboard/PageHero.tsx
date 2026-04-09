@@ -32,15 +32,15 @@ const PageHero = ({ eyebrow, title, description, stats = [], aside, className }:
       </div>
 
       {stats.length > 0 ? (
-        <div className="relative mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+        <div className="relative mt-4 flex flex-wrap gap-2">
           {stats.map((stat) => (
-            <div key={stat.label} className="panel-muted min-w-0 p-4">
-              <div className="flex items-center gap-2 text-muted-foreground">
+            <div key={stat.label} className="panel-muted min-w-[160px] p-3">
+              <div className="flex items-center gap-1.5 text-muted-foreground">
                 {stat.icon ? <span className="text-primary">{stat.icon}</span> : null}
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em]">{stat.label}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">{stat.label}</span>
               </div>
-              <p className="mt-3 text-2xl font-semibold tracking-tight">{stat.value}</p>
-              {stat.note ? <p className="mt-1 text-xs text-muted-foreground">{stat.note}</p> : null}
+              <p className="mt-1.5 text-xl font-semibold tracking-tight">{stat.value}</p>
+              {stat.note ? <p className="mt-0.5 text-xs text-muted-foreground">{stat.note}</p> : null}
             </div>
           ))}
         </div>
